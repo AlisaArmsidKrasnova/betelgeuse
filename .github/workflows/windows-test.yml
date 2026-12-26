@@ -1,10 +1,12 @@
-# Test build of this fork for Windows: Actions → Windows test build → Run workflow.
-# Builds the installer and the Google Calendar plugin and attaches them to the run as downloads.
+# Test build of this fork for Windows. Runs on every push to the google-calendar-test branch.
+# (A manual "Run workflow" button only appears for workflows on the default branch.) Builds the installer and the Google Calendar plugin and attaches them to the run as downloads.
 # Publishes nothing. The installer's update check points at this fork, so it never swaps the app for
 # the official release (which would drop the changes made here).
 name: Windows test build
 
 on:
+  push:
+    branches: [google-calendar-test]
   workflow_dispatch:
 
 jobs:
