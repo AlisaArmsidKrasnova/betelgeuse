@@ -50,7 +50,7 @@ To try it on a sample workspace, copy the pages from `sample-pages/` into a thro
 ```sh
 git clone https://github.com/alisaarmsidkrasnova/betelgeuse
 cd betelgeuse
-git switch dark-academia-plugin
+git switch claude/project-thread-vwufuj
 npm install
 npm run build -w @betelgeuse/plugin-dark-academia
 ```
