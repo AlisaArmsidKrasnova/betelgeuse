@@ -1,0 +1,34 @@
+# Test build of this fork for Windows: Actions → Windows test build → Run workflow.
+# Builds the installer and the Google Calendar plugin and attaches them to the run as downloads.
+# Publishes nothing. The installer's update check points at this fork, so it never swaps the app for
+# the official release (which would drop the changes made here).
+name: Windows test build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: npm ci
+      - name: Build the Google Calendar plugin
+        run: npm run plugins -- google-calendar
+      - uses: tauri-apps/tauri-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: apps/desktop
+          args: --bundles nsis --config src-tauri/tauri.fork.conf.json
+          uploadWorkflowArtifacts: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: google-calendar-plugin
+          path: plugins/google-calendar/dist

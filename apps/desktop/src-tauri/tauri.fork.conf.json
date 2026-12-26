@@ -1,0 +1,7 @@
+{
+  "plugins": {
+    "updater": {
+      "endpoints": ["https://github.com/AlisaArmsidKrasnova/betelgeuse/releases/latest/download/latest.json"]
+    }
+  }
+}
