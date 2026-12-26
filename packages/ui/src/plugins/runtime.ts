@@ -620,6 +620,10 @@ function makeContext(p: PluginState): PluginContext {
       ? {
           fetch: (url, init) => {
             if (!allowed(url)) return Promise.reject(new Error(`Plugin ${id} may not connect to ${url}: add "network:<host>" to its permissions.`));
+            // On desktop the request goes through the app, which isn't bound by CORS (GET only).
+            if (platform === "desktop" && (!init?.method || init.method.toUpperCase() === "GET")) {
+              return invoke<[number, string]>("plugin_fetch_text", { url }).then(([status, body]) => new Response(body, { status }));
+            }
             return window.fetch(url, init);
           },
         }

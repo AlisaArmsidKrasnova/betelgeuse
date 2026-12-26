@@ -312,6 +312,30 @@ async fn fetch_page(url: String) -> Result<betelgeuse_core::page_fetch::Page, St
     tauri::async_runtime::spawn_blocking(move || betelgeuse_core::page_fetch::fetch(&url)).await.map_err(|e| e.to_string())?
 }
 
+/// A plugin's GET request, made here instead of in the webview so servers without CORS headers (such as
+/// Google Calendar's iCal feeds) can be read. https only, text only, at most 5 MB. The plugin runtime
+/// checks the host against the plugin's `network:` permissions before calling this.
+#[tauri::command]
+async fn plugin_fetch_text(url: String) -> Result<(u16, String), String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        if !url.starts_with("https://") {
+            return Err("Plugins can only fetch https addresses.".to_string());
+        }
+        let agent: ureq::Agent = ureq::Agent::config_builder()
+            .timeout_global(Some(Duration::from_secs(20)))
+            .http_status_as_error(false)
+            .user_agent("Betelgeuse plugin")
+            .build()
+            .into();
+        let mut response = agent.get(&url).call().map_err(|e| e.to_string())?;
+        let status = response.status().as_u16();
+        let body = response.body_mut().with_config().limit(5 * 1024 * 1024).read_to_string().map_err(|e| e.to_string())?;
+        Ok((status, body))
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
 #[tauri::command]
 fn rename_note(state: State<AppState>, path: String, title: String) -> Result<String, String> {
     vault::rename_note(&vault(&state)?, &path, &title)
@@ -726,6 +750,7 @@ pub fn run() {
             save_asset,
             read_asset,
             fetch_page,
+            plugin_fetch_text,
             rename_note,
             move_note,
             delete_note,
