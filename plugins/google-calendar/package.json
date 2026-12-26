@@ -1,0 +1,20 @@
+{
+  "name": "@betelgeuse/plugin-google-calendar",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Google Calendar agenda for Betelgeuse (secret iCal address, view only)",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch --mode development",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "@betelgeuse/plugin-api": "*",
+    "@types/react": "^19.3.0",
+    "react": "^19.3.1",
+    "typescript": "^5.9.3"
+  }
+}

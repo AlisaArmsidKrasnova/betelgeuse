@@ -1,0 +1,13 @@
+{
+  "id": "google-calendar",
+  "name": "Google Calendar",
+  "version": "0.1.0",
+  "description": "See your upcoming Google Calendar events in Betelgeuse, using a calendar's secret iCal address. View only.",
+  "author": "Devian Labs",
+  "icon": "📅",
+  "engines": { "betelgeuse": ">=0.3.0", "api": "1" },
+  "platforms": ["desktop"],
+  "main": "main.js",
+  "styles": "styles.css",
+  "permissions": ["network:calendar.google.com"]
+}
