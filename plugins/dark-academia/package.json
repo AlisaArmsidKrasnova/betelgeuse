@@ -1,0 +1,22 @@
+{
+  "name": "@betelgeuse/plugin-dark-academia",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Dark Academia themes",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch --mode development",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@betelgeuse/plugin-api": "*",
+    "@types/react": "^19.3.0",
+    "react": "^19.3.1",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "lucide-react": "^1.66.0"
+  }
+}

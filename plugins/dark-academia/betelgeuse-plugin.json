@@ -1,0 +1,21 @@
+{
+  "id": "dark-academia",
+  "name": "Dark Academia",
+  "version": "1.0.0",
+  "description": "Dark Academia looks (Library, Greenhouse, Parchment), text size, optional Game icons, and the Study desk: a candle focus timer and a deadline counter.",
+  "icon": "🪶",
+  "engines": {
+    "betelgeuse": ">=0.4.0",
+    "api": "1"
+  },
+  "platforms": [
+    "desktop",
+    "web"
+  ],
+  "main": "main.js",
+  "styles": "styles.css",
+  "permissions": [
+    "workspace:read",
+    "workspace:write"
+  ]
+}

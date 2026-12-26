@@ -1,0 +1,28 @@
+@import "tailwindcss/theme" layer(theme);
+@import "tailwindcss/utilities" layer(utilities);
+@import "@betelgeuse/plugin-api/theme.css";
+@source "./";
+
+/* The page-text widgets. A widget sits over its code block, so the code is hidden. */
+.code-block[data-sd-block] pre,
+.code-block[data-sd-block] .code-toolbar { visibility: hidden; height: 0; margin: 0; padding: 0; overflow: hidden; }
+.code-block[data-sd-block] { min-height: 0; border: 0; background: transparent; box-shadow: none; }
+.sd-embed { position: absolute; z-index: 1; padding: 4px 0; }
+@keyframes sd-flicker { 0%,100% { transform: scale(1,1) rotate(0deg); } 25% { transform: scale(.97,1.04) rotate(-1.2deg); } 55% { transform: scale(1.02,.97) rotate(1deg); } 80% { transform: scale(.98,1.03) rotate(-.5deg); } }
+@keyframes sd-glow { 0%,100% { opacity: 1; } 50% { opacity: .78; } }
+.sd-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: sd-flicker 2.4s ease-in-out infinite; }
+.sd-glow { animation: sd-glow 3s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .sd-flame, .sd-glow { animation: none; } }
+/* In the "/" menu, the app's "No results" line is dropped when this plugin's entries are shown instead. */
+div.overflow-y-auto:has([data-sd-group]) > div.py-1\.5.text-faint { display: none; }
+
+/* The widget is only a picture over its block: the mouse goes through to the block (so its handle and dragging work), except on the widget's own controls. */
+.sd-embed { pointer-events: none; }
+.sd-embed button, .sd-embed input, .sd-embed select, .sd-embed a, .sd-embed [role="button"] { pointer-events: auto; }
+.sd-embed .sd-remove { opacity: 0; transition: opacity 120ms; }
+.sd-embed.sd-hot .sd-remove { opacity: 1; }
+
+/* Blinking dot on the Study desk entry while a candle burns. */
+.sd-dot { position: absolute; top: -2px; right: -3px; width: 7px; height: 7px; border-radius: 9999px; background: var(--accent, var(--blue)); box-shadow: 0 0 0 1.5px var(--side, var(--surface)); animation: sd-blink 1.8s ease-in-out infinite; }
+@keyframes sd-blink { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .sd-dot { animation: none; } }
