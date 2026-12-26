@@ -59,7 +59,7 @@ The plugin appears in `plugins/dark-academia/dist/`. `npm run plugins` builds an
 
 ## Honest notes and limits
 
-- **Made with Claude.** The design decisions and testing are Alisa's. The code was written with Claude (Anthropic's AI assistant), in a long back-and-forth where Alisa looked at every change. A person has not done a line-by-line code review of it, so treat it as you would any new community plugin.
+- **Made with Claude.** The code was written by Claude (Anthropic's AI assistant) for Alisa. Alisa chose the looks and features from previews and tried out the versions in the app. A person has not done a line-by-line code review of the code, so treat it as you would any new community plugin.
 - **Not everything uses the official plugin interface.** The looks, text size, settings, deadline counter and the Study desk tab use the documented plugin API. These parts do **not**, and could break in an app update:
   - the **Game icons tab** finds the app's icon menu by the labels *Emoji*, *Icons* and *Upload*;
   - the **`/candle` and `/deadlines` entries** in the "/" menu, and the timer and deadline widgets drawn **inside pages**, reach into the editor;
@@ -67,7 +67,7 @@ The plugin appears in `plugins/dark-academia/dist/`. `npm run plugins` builds an
 
   If something stops working after an update, turn the plugin off and the app goes back to normal; nothing is changed in your pages except the saved blocks and icons described here.
 - **Game icons placeholder.** A page icon chosen from the Game tab is saved as a placeholder link (`http://127.0.0.1:1/da/<name>/<color>`). Port 1 is blocked by browsers, so nothing is ever requested. The plugin draws the real icon over it. Without the plugin such a page shows an empty icon.
-- **Where it was tested.** Built and checked in the web version. The author has also used it in the Windows app (Microsoft Store). Not tested on macOS, Linux, iOS or Android.
+- **Where it was tested.** Claude built it and tested it in the web version. Alisa tried it in the Windows app (Microsoft Store). Not tested on macOS, Linux, iOS or Android.
 - **Timer limits.** The plugin API has no system notifications, so the end of a candle is shown inside the app only. "Focus minutes" in table rows is only shown if the table has a Number column with exactly that name (plugins cannot add columns).
 - Colors of the three looks were chosen by eye and checked for contrast, but not for color blindness.
 
